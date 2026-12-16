@@ -30,8 +30,7 @@
   // North → south. Delivery area is "Bonville to Safety Beach".
   const COAST = ['Safety Beach', 'Woolgoolga', 'Sandy Beach', 'Hearnes Lake', 'Emerald Beach', 'Moonee Beach', 'Sapphire Beach',
     'Korora', 'Coffs Harbour', 'Boambee East', 'Toormina', 'Sawtell', 'Boambee', 'Bonville'];
-  const ALIASES = { 'park beach': 'Coffs Harbour', 'coffs': 'Coffs Harbour', 'jetty': 'Coffs Harbour', 'coffs harbour jetty': 'Coffs Harbour',
-    'north boambee valley': 'Boambee', 'west coffs': 'Coffs Harbour', 'diggers beach': 'Korora', 'woopi': 'Woolgoolga', 'moonee': 'Moonee Beach', 'emerald': 'Emerald Beach', 'sapphire': 'Sapphire Beach' };
+  const SHOP_STOP = 'Coffs Harbour'; // where the van starts
 
   /* ---------------- Sydney time helper ---------------- */
   const sydneyNow = () => {
@@ -236,26 +235,31 @@
   addEventListener('resize', () => placePill($('.toggle__btn.is-active')));
   document.fonts?.ready.then(() => placePill($('.toggle__btn.is-active')));
 
-  /* ---------------- delivery zone ---------------- */
-  const coast = $('#coastline');
-  coast.innerHTML = COAST.map((s, i) => `<li data-s="${s.toLowerCase()}" class="${i === 0 || i === COAST.length - 1 ? 'end' : ''}">${s}${i === 0 ? '<span class="tag">north</span>' : ''}${i === COAST.length - 1 ? '<span class="tag">south</span>' : ''}</li>`).join('');
-  $('#suburbs').innerHTML = COAST.map(s => `<option value="${s}">`).join('');
+  /* ---------------- delivery route: tap a suburb, the van drives there ---------------- */
+  const van = $('#van');
+  const stopsEl = $('#stops');
   const result = $('#zoneResult');
-  $('#zoneForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const q = $('#zoneInput').value.trim().toLowerCase();
-    $$('#coastline li').forEach(li => li.classList.remove('is-hit'));
-    if (!q) { result.textContent = ''; return; }
-    const match = COAST.find(s => s.toLowerCase() === q) || ALIASES[q] || COAST.find(s => s.toLowerCase().startsWith(q) && q.length > 2);
-    if (match) {
-      $(`#coastline li[data-s="${match.toLowerCase()}"]`)?.classList.add('is-hit');
-      result.className = 'zone__result yes';
-      result.textContent = `Yes! We deliver to ${match} on Mondays & Thursdays.`;
-    } else {
-      result.className = 'zone__result no';
-      result.textContent = 'Not on our run yet, but you can always pick up at Coffs Central.';
-    }
-  });
+  const at = i => `${(i / (COAST.length - 1)) * 100}%`;
+  const dayList = DELIVERY_DAYS.map(d => dayName(d)).join(' & ');
+  let vanAt = COAST.indexOf(SHOP_STOP);
+  stopsEl.innerHTML = COAST.map((s, i) =>
+    `<button type="button" class="stop${s === SHOP_STOP ? ' is-shop' : ''}" style="--p:${at(i)}" aria-pressed="false"><span>${s === SHOP_STOP ? 'Coffs Harbour · the shop' : s}</span></button>`).join('');
+  van.style.setProperty('--p', at(vanAt));
+  let parked;
+  $$('.stop', stopsEl).forEach((btn, i) => btn.addEventListener('click', () => {
+    $$('.stop', stopsEl).forEach(b => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-pressed', b === btn); });
+    const dist = Math.abs(i - vanAt);
+    if (i !== vanAt) van.classList.toggle('is-west', i < vanAt); // north is "west" on the drawn road
+    van.style.transitionDuration = reduceMotion ? '0s' : `${0.5 + dist * 0.12}s`;
+    van.style.setProperty('--p', at(i));
+    van.classList.toggle('is-driving', dist > 0 && !reduceMotion);
+    clearTimeout(parked);
+    parked = setTimeout(() => van.classList.remove('is-driving'), (0.5 + dist * 0.12) * 1000);
+    vanAt = i;
+    result.textContent = COAST[i] === SHOP_STOP
+      ? `That's us! Delivery around Coffs Harbour every ${dayList}.`
+      : `Yes! We drive to ${COAST[i]} every ${dayList} arvo.`;
+  }));
 
   /* ---------------- reveal on scroll ---------------- */
   const io = new IntersectionObserver(entries => entries.forEach(e => {
@@ -283,16 +287,6 @@
 
   if (reduceMotion || matchMedia('(hover: none)').matches) return;
 
-  /* ---------------- tilt tiles ---------------- */
-  $$('.tilt').forEach(el => {
-    el.addEventListener('mousemove', e => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      el.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
-    });
-    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
-  });
-
   /* ---------------- magnetic buttons ---------------- */
   $$('.magnetic').forEach(el => {
     el.addEventListener('mousemove', e => {
@@ -302,16 +296,4 @@
     el.addEventListener('mouseleave', () => { el.style.transform = ''; });
   });
 
-  /* ---------------- hero parallax ---------------- */
-  const heroArt = $('.hero__art');
-  const sun = $('.hero__sun');
-  addEventListener('mousemove', e => {
-    if (scrollY > innerHeight) return;
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    heroArt.style.transform = `translate(${x * -18}px, ${y * -14}px)`;
-    sun.style.translate = `${x * 24}px ${y * 18}px`;
-  }, { passive: true });
-  addEventListener('scroll', () => {
-    if (scrollY < innerHeight) $('.hero__box').style.marginBottom = `${-scrollY * .12}px`;
-  }, { passive: true });
 })();
