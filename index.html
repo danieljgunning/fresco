@@ -37,6 +37,153 @@
   </script>
 </head>
 <body>
+  <!-- Produce sprites for the fruit box packer (js/main.js). 100×100, sitting on the bottom edge. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="pinePat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="9" height="9" fill="#DDA63C"/><path d="M0 0h9M0 0v9" stroke="#A8732A" stroke-width="1.6"/>
+      </pattern>
+    </defs>
+    <symbol id="p-apple" viewBox="0 0 100 100">
+      <path d="M50 34c-6-6-32-9-36 16-3 22 10 44 25 46 5 1 8-2 11-2s6 3 11 2c15-2 28-24 25-46-4-25-30-22-36-16z" fill="currentColor"/>
+      <path d="M68 40c10 6 14 22 8 38-4 10-12 16-18 17 12-10 16-36 10-55z" fill="#000" opacity=".13"/>
+      <path d="M27 50c2-9 9-12 15-11" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M50 36c0-9 2-15 6-20" stroke="#6B4A2B" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M55 22c7-9 17-9 22-7-4 9-13 11-22 7z" fill="#5E9B3A"/>
+    </symbol>
+    <symbol id="p-pear" viewBox="0 0 100 100">
+      <path d="M50 22c-9 0-11 15-13 25-13 9-18 26-12 39 7 14 43 14 50 0 6-13 1-30-12-39-2-10-4-25-13-25z" fill="#BCCB45"/>
+      <path d="M62 50c11 9 14 24 8 35-4 7-11 10-16 11 10-9 13-29 8-46z" fill="#7A8A1E" opacity=".35"/>
+      <path d="M33 66c0-8 4-13 8-15" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M50 24c0-7 1-11 5-15" stroke="#6B4A2B" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M54 15c5-6 13-6 17-4-4 6-10 8-17 4z" fill="#5E9B3A"/>
+    </symbol>
+    <symbol id="p-bananas" viewBox="0 0 100 100">
+      <g stroke="#C9A12A" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M10 30c6 30 50 46 80 18 3-3 1-8-4-6-26 16-58 10-68-14-2-4-9-3-8 2z" fill="#EFC93A"/>
+        <path d="M10 44c6 30 50 46 80 18 3-3 1-8-4-6-26 16-58 10-68-14-2-4-9-3-8 2z" fill="#F5D445"/>
+        <path d="M10 58c6 30 50 44 80 16 3-3 1-8-4-6-26 16-58 10-68-14-2-4-9-3-8 4z" fill="#F8DC55"/>
+      </g>
+      <path d="M86 42l6-1 1 5-5 2zM86 56l6-1 1 5-5 2zM86 69l6-1 1 5-5 2z" fill="#4A3A1C"/>
+      <path d="M3 28l12 2-1 36-12-2z" fill="#7A6A2B"/>
+    </symbol>
+    <symbol id="p-lemon" viewBox="0 0 100 100">
+      <path d="M12 66q-2-5 4-7c6-18 62-18 68 0q6 2 4 7 2 5-4 7c-6 18-62 18-68 0q-6-2-4-7z" fill="#F6D43A"/>
+      <path d="M70 58c8 6 8 18 0 24-6 4-14 6-20 6 14-6 22-18 20-30z" fill="#C79A12" opacity=".3"/>
+      <path d="M30 56c6-5 14-7 22-6" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-orange" viewBox="0 0 100 100">
+      <circle cx="50" cy="62" r="34" fill="#F2911E"/>
+      <path d="M74 38c10 14 8 36-6 48-8 6-18 8-26 8 26-8 38-34 32-56z" fill="#B85A0C" opacity=".28"/>
+      <g fill="#C8700F" opacity=".5"><circle cx="38" cy="70" r="1.4"/><circle cx="58" cy="78" r="1.4"/><circle cx="66" cy="60" r="1.4"/><circle cx="46" cy="52" r="1.4"/><circle cx="30" cy="60" r="1.4"/><circle cx="52" cy="66" r="1.4"/></g>
+      <path d="M28 54c3-9 10-14 18-15" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M50 29c4-9 13-11 19-9-4 9-13 11-19 9z" fill="#4F8A3C"/>
+    </symbol>
+    <symbol id="p-mandarin" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="68" rx="36" ry="28" fill="#F27D18"/>
+      <path d="M78 54c8 14 2 30-14 37-6 3-12 3-18 3 24-6 36-22 32-40z" fill="#B24F0A" opacity=".3"/>
+      <path d="M44 42q6 4 12 0" stroke="#C25E0E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M26 62c4-8 12-12 20-13" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M50 41c3-8 12-11 18-9-4 8-12 11-18 9z" fill="#4F8A3C"/>
+    </symbol>
+    <symbol id="p-carrots" viewBox="0 0 100 100">
+      <g fill="none" stroke="#4F8A3C" stroke-width="4" stroke-linecap="round"><path d="M36 30c-4-10-10-18-16-22M40 28c0-10 2-18 6-24M44 30c4-8 10-14 16-16"/><path d="M62 36c0-10 4-18 10-22M66 38c6-6 14-10 22-10M58 36c-4-8-6-14-6-20"/></g>
+      <path d="M30 30c4-4 16-4 20 0l-8 62c-1 4-4 4-5 0z" fill="#EE7B26"/>
+      <path d="M54 36c4-4 16-3 19 1l-12 56c-1 4-4 4-5 0z" fill="#F08A33"/>
+      <g stroke="#C45A12" stroke-width="2" stroke-linecap="round"><path d="M34 44h7M38 60h6M36 74h5M58 50h7M60 66h5"/></g>
+    </symbol>
+    <symbol id="p-pumpkin" viewBox="0 0 100 100">
+      <path d="M4 94C8 40 92 40 96 94Z" fill="#6F7C55"/>
+      <path d="M13 94C17 50 83 50 87 94Z" fill="#F39A2B"/>
+      <path d="M33 94C36 74 64 74 67 94Z" fill="#F7C064"/>
+      <g fill="#FFF1CF"><ellipse cx="44" cy="88" rx="3" ry="1.8"/><ellipse cx="52" cy="84" rx="3" ry="1.8"/><ellipse cx="58" cy="89" rx="3" ry="1.8"/></g>
+      <path d="M26 72c6-10 14-14 22-15" stroke="#fff" stroke-opacity=".4" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-onion" viewBox="0 0 100 100">
+      <path d="M50 20c-4 10-32 22-32 46 0 18 15 28 32 28s32-10 32-28c0-24-28-36-32-46z" fill="#8C2A57"/>
+      <path d="M50 26c-2 16-10 40-6 66M50 26c2 16 10 40 6 66M50 26c-8 14-22 34-18 60M50 26c8 14 22 34 18 60" stroke="#C26592" stroke-width="2" fill="none" opacity=".7"/>
+      <path d="M50 20l-2-12 6 1z" fill="#B58A5E"/>
+      <path d="M44 94l-4 4M50 94v5M56 94l4 4" stroke="#D9C7A8" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-potato" viewBox="0 0 100 100">
+      <path d="M12 72c0-16 22-26 40-24 20 1 36 10 36 24 0 16-22 22-42 21-18-1-34-7-34-21z" fill="#C99A5B"/>
+      <path d="M70 58c14 6 18 18 8 26-8 6-20 8-30 8 22-6 28-20 22-34z" fill="#7A5528" opacity=".3"/>
+      <g fill="#8A6433"><circle cx="34" cy="66" r="2"/><circle cx="56" cy="62" r="1.8"/><circle cx="46" cy="80" r="1.8"/><circle cx="72" cy="74" r="2"/></g>
+    </symbol>
+    <symbol id="p-sweetpotato" viewBox="0 0 100 100">
+      <path d="M6 76c10-18 42-24 66-18 10 2 18 8 22 14-6 8-22 12-42 14-20 2-40 0-46-10z" fill="#C46A3F"/>
+      <path d="M30 84c20 2 46-2 60-10-10 10-30 14-50 14z" fill="#7E3A1C" opacity=".35"/>
+      <path d="M94 72l5 2M6 76l-4 3" stroke="#8C4A28" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M26 70c10-4 22-6 34-5" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-broccoli" viewBox="0 0 100 100">
+      <path d="M41 58h18l-3 38h-12z" fill="#9BC26A"/>
+      <g fill="#3F7D34"><circle cx="30" cy="50" r="17"/><circle cx="50" cy="38" r="19"/><circle cx="70" cy="50" r="17"/><circle cx="40" cy="62" r="14"/><circle cx="60" cy="62" r="14"/></g>
+      <g fill="#5A9A45"><circle cx="44" cy="32" r="6"/><circle cx="26" cy="46" r="5"/><circle cx="64" cy="44" r="5"/><circle cx="54" cy="56" r="4"/></g>
+    </symbol>
+    <symbol id="p-pineapple" viewBox="0 0 100 100">
+      <g fill="#4F8A3C"><path d="M50 50L38 8l16 34z"/><path d="M50 50L62 6 54 44z"/><path d="M50 50L24 18l22 28z"/><path d="M50 50L78 16 56 46z"/></g>
+      <g fill="#3D6F2F"><path d="M50 52L30 30l18 20z"/><path d="M50 52l22-24-18 24z"/><path d="M50 50L49 4l5 44z"/></g>
+      <ellipse cx="50" cy="73" rx="24" ry="25" fill="url(#pinePat)"/>
+      <path d="M64 54c8 10 8 28-2 38-4 4-10 6-14 6 16-10 20-28 16-44z" fill="#7A4A12" opacity=".25"/>
+    </symbol>
+    <symbol id="p-punnet" viewBox="0 0 100 100">
+      <g fill="#E0302A"><circle cx="28" cy="56" r="10"/><circle cx="46" cy="52" r="10"/><circle cx="64" cy="55" r="10"/><circle cx="78" cy="58" r="9"/><circle cx="36" cy="64" r="10"/><circle cx="56" cy="62" r="10"/></g>
+      <g fill="#fff" opacity=".55"><circle cx="25" cy="53" r="2.5"/><circle cx="43" cy="49" r="2.5"/><circle cx="61" cy="52" r="2.5"/></g>
+      <path d="M12 62h76l-6 32H18z" fill="#E8F1F2" fill-opacity=".55" stroke="#BCCBCD" stroke-width="2"/>
+      <path d="M22 70h56M24 80h52" stroke="#BCCBCD" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="p-tomato" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="66" rx="33" ry="29" fill="#E33B2E"/>
+      <path d="M74 50c8 14 4 32-12 40-6 3-12 4-16 4 22-8 32-26 28-44z" fill="#8A1A12" opacity=".3"/>
+      <path d="M50 40l-14-4 10 8-10 6 14-4 0 6 4-8 12 4-8-8 10-4z" fill="#3E7D2F"/>
+      <path d="M28 60c3-8 9-12 15-13" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-avocado" viewBox="0 0 100 100">
+      <path d="M50 16c-11 0-15 16-19 26-11 10-17 22-13 36 4 18 60 18 64 0 4-14-2-26-13-36-4-10-8-26-19-26z" fill="#3E5A26"/>
+      <path d="M66 46c10 10 14 22 10 34-3 8-12 12-22 14 18-10 20-30 12-48z" fill="#1F3110" opacity=".35"/>
+      <g fill="#5C7A38" opacity=".7"><circle cx="40" cy="52" r="1.6"/><circle cx="52" cy="70" r="1.6"/><circle cx="36" cy="76" r="1.6"/><circle cx="60" cy="58" r="1.6"/><circle cx="48" cy="40" r="1.6"/></g>
+      <path d="M32 66c0-10 4-16 8-20" stroke="#fff" stroke-opacity=".3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-kale" viewBox="0 0 100 100">
+      <path d="M44 96C18 78 6 44 22 16c4 6 10 2 12 10 6-4 8 6 12 4 4 12-2 30-2 66z" fill="#2F6B34"/>
+      <path d="M56 96C82 78 94 44 78 16c-4 6-10 2-12 10-6-4-8 6-12 4-4 12 2 30 2 66z" fill="#2A5F2E"/>
+      <path d="M50 96C38 70 34 34 50 6c16 28 12 64 0 90z" fill="#3F8340"/>
+      <path d="M44 96C36 70 26 44 24 22M56 96C64 70 74 44 76 22M50 96V12" stroke="#CFE3A8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-lettuce" viewBox="0 0 100 100">
+      <circle cx="50" cy="62" r="34" fill="#9CCB62"/>
+      <path d="M18 70c-4-20 8-38 26-42-10 12-14 26-12 44zM82 70c4-20-8-38-26-42 10 12 14 26 12 44z" fill="#86B84E"/>
+      <circle cx="50" cy="58" r="20" fill="#C9E59A"/>
+      <path d="M50 40c-8 10-10 24-6 38M50 40c8 10 10 24 6 38M30 56c8 2 14 8 16 20M70 56c-8 2-14 8-16 20" stroke="#EEF7D8" stroke-width="2" fill="none" opacity=".9"/>
+    </symbol>
+    <symbol id="p-cabbage" viewBox="0 0 100 100">
+      <path d="M8 94L46 18c28 6 50 40 46 76z" fill="#8DBF5A"/>
+      <path d="M18 94L48 30c20 8 36 34 34 64z" fill="#E4F0C4"/>
+      <path d="M30 94c4-20 12-38 22-54M44 94c4-16 10-30 16-38M58 94c2-12 6-22 12-28M22 84c14-2 30-8 44-18" stroke="#B9D98A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-capsicum" viewBox="0 0 100 100">
+      <path d="M30 38c-13 6-15 32-7 48 6 12 19 14 27 8 8 6 21 4 27-8 8-16 6-42-7-48-6-4-14 0-20 0s-14-4-20 0z" fill="#3E9A3A"/>
+      <path d="M50 40c-2 18-2 36 0 54" stroke="#2C7A2A" stroke-width="3" fill="none"/>
+      <path d="M66 44c10 10 10 30 4 42-3 5-8 8-12 9 12-12 14-32 8-51z" fill="#1E5A1C" opacity=".35"/>
+      <path d="M34 54c0-8 3-12 7-14" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M50 38c0-8 4-14 10-17" stroke="#2E5E22" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-celery" viewBox="0 0 100 100">
+      <g fill="#4F8F3A"><circle cx="26" cy="20" r="11"/><circle cx="42" cy="10" r="10"/><circle cx="60" cy="12" r="11"/><circle cx="76" cy="22" r="10"/><circle cx="50" cy="24" r="10"/></g>
+      <path d="M30 96c-2-24-4-48-4-70l8-2c2 24 4 48 6 72z" fill="#A5CC72"/>
+      <path d="M44 96c-2-26-2-50 0-72h9c1 22 2 46 0 72z" fill="#B9D98A"/>
+      <path d="M60 96c2-24 4-48 8-70l8 2c-2 24-4 48-6 68z" fill="#A5CC72"/>
+      <path d="M48 92V30M33 92l-3-62M65 92l5-62" stroke="#EAF4D2" stroke-width="1.6" opacity=".8"/>
+    </symbol>
+    <symbol id="p-cucumber" viewBox="0 0 100 100">
+      <g transform="rotate(-22 50 70)">
+        <rect x="4" y="58" width="92" height="26" rx="13" fill="#2F5E28"/>
+        <path d="M18 64h60M14 71h68M20 78h58" stroke="#5C8E46" stroke-width="2" stroke-dasharray="10 6" opacity=".8"/>
+        <path d="M16 63h40" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </symbol>
+  </svg>
   <!-- Social icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
@@ -93,6 +240,64 @@
       </div>
     </div>
 
+    <!-- ============ FRUIT BOXES ============ -->
+    <section class="boxes planks" id="boxes">
+      <div class="container boxes__grid">
+        <div class="boxes__copy">
+          <p class="eyebrow">Fruit &amp; Veg Boxes</p>
+          <h2 class="reveal">Hand-picked.<br>Packed fresh daily.</h2>
+          <p class="reveal">Buy an essentials box or customise your order: the choice is yours. Pick up at Coffs Central or have it delivered to your door.</p>
+
+          <div class="toggle reveal" role="tablist" aria-label="Choose a box size">
+            <button role="tab" class="toggle__btn is-active" data-box="couples" aria-selected="true">Couples box</button>
+            <button role="tab" class="toggle__btn" data-box="family" aria-selected="false">Family box</button>
+            <span class="toggle__pill" aria-hidden="true"></span>
+          </div>
+
+          <div class="box-card" aria-live="polite">
+            <div class="box-card__head">
+              <div>
+                <h3 class="box-card__name" id="boxName">Couples box</h3>
+                <p class="box-card__count"><span id="boxCount">19</span> seasonal items</p>
+              </div>
+              <p class="box-card__price"><sup>$</sup><span id="boxPrice">49</span></p>
+            </div>
+            <ul class="box-card__items" id="boxItems"></ul>
+            <p class="box-card__fine">* Items marked “or” are swapped based on availability, quality and seasonality.</p>
+            <a class="btn btn--primary magnetic" id="boxLink" href="https://shop.coastbeat.com.au/collections/fresco-marketplace-coffs-central/products/couples-box-1" target="_blank" rel="noopener">Order the couples box</a>
+          </div>
+        </div>
+
+        <div class="boxes__art">
+          <div class="packer" id="packer" aria-hidden="true">
+            <svg class="packer__back" viewBox="0 0 600 520" preserveAspectRatio="none">
+              <defs>
+                <radialGradient id="packerShadow"><stop offset="0" stop-color="#1E1B18" stop-opacity=".35"/><stop offset="1" stop-color="#1E1B18" stop-opacity="0"/></radialGradient>
+                <linearGradient id="packerInside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C7242"/><stop offset="1" stop-color="#6E4C26"/></linearGradient>
+              </defs>
+              <ellipse cx="300" cy="506" rx="300" ry="22" fill="url(#packerShadow)"/>
+              <path d="M58 250H542L582 352H18Z" fill="url(#packerInside)"/>
+              <path d="M58 250H542" stroke="#E6C690" stroke-width="9" stroke-linecap="round"/>
+              <path d="M58 250L18 352M542 250L582 352" stroke="#D9B47A" stroke-width="9" stroke-linecap="round"/>
+            </svg>
+            <div class="packer__items" id="packerItems"></div>
+            <svg class="packer__front" viewBox="0 0 600 520" preserveAspectRatio="none">
+              <defs><linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDB980"/><stop offset="1" stop-color="#C49A5E"/></linearGradient></defs>
+              <path d="M14 348H586L564 508H36Z" fill="url(#kraft)"/>
+              <path d="M14 348H586L583 366H17Z" fill="#EBCD97"/>
+              <ellipse cx="78" cy="418" rx="15" ry="24" fill="#5A3E22"/>
+              <ellipse cx="522" cy="418" rx="15" ry="24" fill="#5A3E22"/>
+              <circle cx="168" cy="470" r="9" fill="#5A3E22" opacity=".8"/><circle cx="432" cy="470" r="9" fill="#5A3E22" opacity=".8"/>
+            </svg>
+            <img class="packer__logo" src="assets/brand/wordmark-orange.svg" alt="" width="957" height="357">
+          </div>
+          <img class="boxes__price-badge" id="boxBadge" src="assets/brand/badge-49.svg" alt="" aria-hidden="true">
+          <p class="packer__note" aria-hidden="true">watch us pack it!</p>
+          <button class="packer__replay" id="packerReplay" type="button">&#8635; Pack it again</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ STORY ============ -->
     <section class="story">
       <div class="container story__grid">
@@ -144,41 +349,6 @@
             <img src="assets/img/yalla-tiramisu.jpg" alt="Yalla triple cream tiramisu" loading="lazy">
             <div class="tile__label"><span>07</span><h3>Dessert</h3><p>Ready-to-go tiramisu &amp; more.</p></div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FRUIT BOXES ============ -->
-    <section class="boxes planks" id="boxes">
-      <div class="container boxes__grid">
-        <div class="boxes__copy">
-          <p class="eyebrow">Fruit &amp; Veg Boxes</p>
-          <h2 class="reveal">Hand-picked.<br>Packed fresh daily.</h2>
-          <p class="reveal">Buy an essentials box or customise your order: the choice is yours. Pick up at Coffs Central or have it delivered to your door.</p>
-
-          <div class="toggle reveal" role="tablist" aria-label="Choose a box size">
-            <button role="tab" class="toggle__btn is-active" data-box="couples" aria-selected="true">Couples box</button>
-            <button role="tab" class="toggle__btn" data-box="family" aria-selected="false">Family box</button>
-            <span class="toggle__pill" aria-hidden="true"></span>
-          </div>
-
-          <div class="box-card" aria-live="polite">
-            <div class="box-card__head">
-              <div>
-                <h3 class="box-card__name" id="boxName">Couples box</h3>
-                <p class="box-card__count"><span id="boxCount">19</span> seasonal items</p>
-              </div>
-              <p class="box-card__price"><sup>$</sup><span id="boxPrice">49</span></p>
-            </div>
-            <ul class="box-card__items" id="boxItems"></ul>
-            <p class="box-card__fine">* Items marked “or” are swapped based on availability, quality and seasonality.</p>
-            <a class="btn btn--primary magnetic" id="boxLink" href="https://shop.coastbeat.com.au/collections/fresco-marketplace-coffs-central/products/couples-box-1" target="_blank" rel="noopener">Order the couples box</a>
-          </div>
-        </div>
-
-        <div class="boxes__art" aria-hidden="true">
-          <img class="boxes__img" src="assets/img/fruit-box.png" alt="">
-          <img class="boxes__price-badge" id="boxBadge" src="assets/brand/badge-49.svg" alt="">
         </div>
       </div>
     </section>
@@ -308,9 +478,74 @@
             </table>
           </div>
         </div>
-        <div class="visit__map reveal">
-          <iframe title="Map showing Fresco Marketplace at Coffs Central" src="https://www.google.com/maps?q=Fresco+Marketplace,+Coffs+Central,+Coffs+Harbour&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+        <a class="visit__map reveal" href="https://www.google.com/maps/place/Fresco+Marketplace/@-30.2966958,153.1137166,17z/data=!3m1!4b1!4m5!3m4!1s0x6b9c0ddbcb8e7bb7:0x8218161b835663b1!8m2!3d-30.2966958!4d153.1159106" target="_blank" rel="noopener" aria-label="Fresco Marketplace is inside Coffs Central on Harbour Drive, in the Coffs Harbour city centre. Open in Google Maps">
+          <!-- Hand-drawn style map, not to scale: city centre, Harbour Drive out to the Jetty. -->
+          <svg class="map" viewBox="0 0 800 600" aria-hidden="true">
+            <rect width="800" height="600" fill="#F4EEE4"/>
+            <!-- city blocks -->
+            <g fill="#EAE1D3">
+              <rect x="205" y="215" width="70" height="60" rx="8"/><rect x="290" y="215" width="80" height="60" rx="8"/>
+              <rect x="205" y="325" width="70" height="55" rx="8"/><rect x="335" y="325" width="60" height="55" rx="8"/>
+              <rect x="205" y="395" width="70" height="60" rx="8"/><rect x="290" y="395" width="75" height="45" rx="8"/>
+              <rect x="40" y="215" width="110" height="70" rx="8"/><rect x="40" y="330" width="110" height="90" rx="8"/>
+            </g>
+            <g stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none">
+              <path d="M180 210V470M282 205V460M380 210V300M200 388H400"/>
+            </g>
+            <!-- sea -->
+            <path d="M622 0C598 110 640 170 612 250 590 318 652 372 640 456 634 520 664 560 652 600H800V0Z" fill="#BFDDE0"/>
+            <path d="M600 0C594 60 606 100 614 130" stroke="#F3DFB5" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8">
+              <path d="M690 90q10-8 20 0t20 0M700 200q10-8 20 0t20 0M705 320q10-8 20 0t20 0M690 540q10-8 20 0t20 0"/>
+            </g>
+            <!-- Muttonbird Island and breakwall -->
+            <path d="M646 438L706 418" stroke="#C9BFAE" stroke-width="7" stroke-linecap="round"/>
+            <path d="M694 420c6-22 58-30 80-10 10 12-6 28-34 30-26 2-50-6-46-20z" fill="#B8CF8E"/>
+            <!-- jetty -->
+            <path d="M642 486H742" stroke="#A9825A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M660 486v8M680 486v8M700 486v8M720 486v8" stroke="#A9825A" stroke-width="3"/>
+            <!-- Coffs Creek -->
+            <path d="M120 170C230 150 280 212 390 186S540 236 614 232" stroke="#9FCBD0" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <!-- Pacific Highway -->
+            <path d="M178 0C170 150 190 420 168 600" stroke="#1E1B18" stroke-opacity=".14" stroke-width="22" fill="none"/>
+            <path d="M178 0C170 150 190 420 168 600" stroke="#fff" stroke-width="16" fill="none"/>
+            <path d="M178 0C170 150 190 420 168 600" stroke="#E3B26B" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
+            <!-- Harbour Drive -->
+            <path id="harbourDr" d="M60 302H380C470 302 520 446 652 476" stroke="#1E1B18" stroke-opacity=".14" stroke-width="22" fill="none" stroke-linecap="round"/>
+            <path d="M60 302H380C470 302 520 446 652 476" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <!-- labels -->
+            <g class="map__road">
+              <text transform="translate(198 22) rotate(88)">PACIFIC HWY</text>
+              <text dy="-16"><textPath href="#harbourDr" startOffset="54%">HARBOUR DRIVE</textPath></text>
+            </g>
+            <g class="map__hand">
+              <text x="420" y="168" transform="rotate(-6 420 168)">Coffs Creek</text>
+              <text x="520" y="70">Park Beach</text>
+              <text x="776" y="398" text-anchor="end">Muttonbird Is.</text>
+              <text x="664" y="526">The Jetty</text>
+              <text x="40" y="565" class="map__small">not to scale!</text>
+            </g>
+            <text class="map__area" x="218" y="510">CITY CENTRE</text>
+            <!-- compass -->
+            <g transform="translate(60 70)">
+              <circle r="26" fill="#fff" opacity=".85"/>
+              <path d="M0-18L7 4H-7Z" fill="#F0592B"/><path d="M0 18L7 4H-7Z" fill="#D8CFC0"/>
+              <text class="map__n" y="-30" text-anchor="middle">N</text>
+            </g>
+            <!-- pin: Coffs Central, 35–61 Harbour Drive -->
+            <g class="map__pin" transform="translate(300 302)">
+              <circle class="map__pulse" r="18" fill="#F0592B"/>
+              <path d="M0 0C-6-14-26-26-26-46a26 26 0 0 1 52 0C26-26 6-14 0 0Z" fill="#F0592B" stroke="#fff" stroke-width="4"/>
+              <circle cy="-46" r="10" fill="#fff"/>
+              <g transform="translate(-112 -150)">
+                <rect width="224" height="62" rx="14" fill="#fff" filter="drop-shadow(0 8px 12px rgba(30,27,24,.18))"/>
+                <text class="map__title" x="112" y="28" text-anchor="middle">Fresco Marketplace</text>
+                <text class="map__sub" x="112" y="48" text-anchor="middle">inside Coffs Central</text>
+              </g>
+            </g>
+          </svg>
+          <span class="map__cta">Open in Google Maps &#8599;</span>
+        </a>
       </div>
     </section>
   </main>
