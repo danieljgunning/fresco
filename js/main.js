@@ -225,7 +225,6 @@
     renderBox(key);
     pack(key);
   }));
-  $('#packerReplay').addEventListener('click', async () => { await unpack(); pack(current); });
   renderBox('couples');
   // Pack the box the first time it scrolls into view.
   new IntersectionObserver(([e], obs) => {
